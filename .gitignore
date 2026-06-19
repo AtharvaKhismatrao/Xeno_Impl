@@ -40,3 +40,7 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Backups and nested duplicates
+backend.git.backup/
+Xeno Assignment/
