@@ -21,4 +21,4 @@ RUN mkdir -p backend/storage
 EXPOSE 8000
 
 # ${PORT} is provided by most PaaS platforms (Render/Railway/Fly); default 8000.
-CMD ["sh", "-c", "uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "cd backend && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
