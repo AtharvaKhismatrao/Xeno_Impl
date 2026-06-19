@@ -1,0 +1,19 @@
+# Render.com blueprint — push to GitHub, then "New + → Blueprint".
+# Free Docker web service; the app self-serves the SPA + API.
+services:
+  - type: web
+    name: sentinel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SENTINEL_ENVIRONMENT
+        value: production
+      - key: SENTINEL_CORS_ORIGINS
+        value: "*"
+    # Optional persistent disk (paid plans) so jobs/SQLite survive restarts:
+    # disk:
+    #   name: storage
+    #   mountPath: /app/backend/storage
+    #   sizeGB: 1

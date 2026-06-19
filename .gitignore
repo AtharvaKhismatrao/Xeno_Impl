@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.venv/
+.pytest_cache/
+htmlcov/
+*.coverage
+*.coverage.*
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+
+# Build / package outputs
+dist/
+build/
+node_modules/
+*.egg
+*.whl
+
+# App data
+backend/storage/
+*.db
+*.sqlite3
+sample_data/customers_large_*.csv
+
+# Local scratch
+_*.py
+_*.txt
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+
+# Editors
+.vscode/
+.idea/

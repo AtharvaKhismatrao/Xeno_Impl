@@ -1,0 +1,12 @@
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+backend/storage
+**/*.db
+.git
+.claude
+docs
+sample_data/customers_large_*.csv
+_*.py
+_*.txt

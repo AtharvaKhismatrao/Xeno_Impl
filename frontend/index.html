@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Transaction Data Validation & Processing</title>
+  <meta name="description" content="Upload, validate, clean and chunk transaction CSVs with configurable, country-aware rules." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">🛡️</div>
+        <div>
+          <div class="brand-name">Sentinel</div>
+          <div class="brand-tag">Transaction Data Validation &amp; Processing</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="xeno-badge">Built for the Xeno Implementation track</span>
+        <span id="api-status" class="api-status" title="API status">
+          <span class="dot"></span><span id="api-status-text">connecting…</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- ====================== STEP 1: CONFIGURE & UPLOAD ====================== -->
+    <section id="view-upload" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title"><span class="step-num">1</span> Choose a dataset type</h2>
+          <p class="muted">Each type has its own declarative schema and validation rules.</p>
+          <div id="dataset-cards" class="dataset-cards"><!-- injected --></div>
+
+          <details class="rules-panel">
+            <summary>View validation rules for <span id="rules-dataset-label">this dataset</span></summary>
+            <div id="rules-table-wrap"><!-- injected --></div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><span class="step-num">2</span> Options &amp; file</h2>
+
+          <label class="field">
+            <span class="field-label">Default country
+              <span class="hint" title="Used to validate phone numbers when a row has no country column, or as a fallback.">ⓘ</span>
+            </span>
+            <select id="country-select" class="input"></select>
+            <span id="country-hint" class="field-help"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Rows per output chunk
+              <span class="hint" title="Large cleaned outputs are automatically split into files of this many rows.">ⓘ</span>
+            </span>
+            <input id="chunk-size" class="input" type="number" min="1000" step="1000" value="50000" />
+            <span class="field-help">Cleaned output is auto-split into parts of this size (min 1,000).</span>
+          </label>
+
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <input id="file-input" type="file" accept=".csv" hidden />
+            <div class="dz-icon">⬆️</div>
+            <div class="dz-main">Drag &amp; drop a CSV here, or <span class="link">browse</span></div>
+            <div id="dz-file" class="dz-file"></div>
+          </div>
+
+          <div id="col-map-section" class="hidden"></div>
+
+          <div class="sample-row">
+            <span class="muted small">No file handy?</span>
+            <button id="load-sample" class="btn btn-ghost btn-sm" type="button">⚡ Load matching sample data</button>
+          </div>
+
+          <button id="validate-btn" class="btn btn-primary btn-block" type="button" disabled>
+            Validate &amp; process
+          </button>
+          <div id="upload-error" class="form-error"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== STEP 2: PROCESSING ====================== -->
+    <section id="view-processing" class="view hidden">
+      <div class="card center">
+        <div class="spinner"></div>
+        <h2 class="card-title">Processing <span id="proc-filename" class="mono"></span></h2>
+        <p class="muted">Streaming &amp; validating row by row…</p>
+        <div class="proc-counters">
+          <div class="pc"><div id="pc-total" class="pc-num">0</div><div class="pc-label">rows read</div></div>
+          <div class="pc"><div id="pc-valid" class="pc-num ok">0</div><div class="pc-label">valid</div></div>
+          <div class="pc"><div id="pc-invalid" class="pc-num err">0</div><div class="pc-label">rejected</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== STEP 3: RESULTS ====================== -->
+    <section id="view-results" class="view hidden">
+      <div class="results-head">
+        <div>
+          <h2 class="card-title">Validation results</h2>
+          <p class="muted"><span id="res-filename" class="mono"></span> · <span id="res-dataset"></span> · <span id="res-time"></span></p>
+        </div>
+        <button id="new-run-btn" class="btn btn-ghost" type="button">↩ New validation</button>
+      </div>
+
+      <div id="stat-cards" class="stat-cards"><!-- injected --></div>
+      <div id="normalization-banner"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="section-title">Issues by severity</h3>
+          <div id="severity-bars"></div>
+          <h3 class="section-title mt">Most affected columns</h3>
+          <div id="column-bars"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Download outputs</h3>
+          <div id="downloads" class="downloads"><!-- injected --></div>
+          <h3 class="section-title mt">Output chunks</h3>
+          <div id="chunk-list" class="chunk-list"><!-- injected --></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-head">
+          <h3 class="section-title">Issue log</h3>
+          <div class="filters" id="issue-filters">
+            <button class="chip active" data-sev="all">All</button>
+            <button class="chip" data-sev="error">Errors</button>
+            <button class="chip" data-sev="warning">Warnings</button>
+            <button class="chip" data-sev="info">Normalised</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="issues-table">
+            <thead><tr><th>Row</th><th>Column</th><th>Severity</th><th>What's wrong</th><th>Detail</th><th>Original value</th></tr></thead>
+            <tbody><!-- injected --></tbody>
+          </table>
+        </div>
+        <p id="issues-note" class="muted small"></p>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">Cleaned data preview <span class="muted small">(first rows of chunk 1)</span></h3>
+        <div class="table-wrap">
+          <table class="table" id="preview-table">
+            <thead></thead><tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== RECENT JOBS ====================== -->
+    <section class="view">
+      <div class="card">
+        <div class="table-head">
+          <h3 class="section-title">Recent validations</h3>
+          <button id="refresh-jobs" class="btn btn-ghost btn-sm" type="button">⟳ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="jobs-table">
+            <thead><tr><th>File</th><th>Type</th><th>Status</th><th>Quality</th><th>Rows</th><th>When</th><th></th></tr></thead>
+            <tbody><!-- injected --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      Sentinel · streaming, config-driven CSV validation · <a href="/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

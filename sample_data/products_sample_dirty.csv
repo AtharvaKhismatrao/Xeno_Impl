@@ -1,0 +1,9 @@
+product_id,product_name,sku,category,price,currency,quantity,created_at
+P0001,Cotton Crew Tee,SKU-TEE-001,apparel,799.00,INR,120,2024-01-15 09:00:00
+P0002,  Slim Fit  Jeans ,SKU-JEAN-002,Apparel,2499.00,INR,45,2024-02-01 10:30:00
+P0003,Leather Belt,sku belt 3,Accessories,1299.00,INR,0,2024-02-10
+P0004,Running Shoes,SKU-SHOE-004,Footwear,-100.00,INR,30,2024-03-05
+P0005,Wool Scarf,SKU-SCARF-005,Accessories,899.00,ABC,15,2024-03-20
+P0001,Cotton Crew Tee,SKU-TEE-001,Apparel,799.00,INR,120,2024-01-15 09:00:00
+P0006,Denim Jacket,SKU-JKT-006,,4999.00,INR,abc,2024-04-01
+P0007,Canvas Cap,SKU-CAP-007,Accessories,599.00,USD,80,2099-01-01

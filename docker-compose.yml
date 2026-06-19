@@ -1,0 +1,31 @@
+# One-command local run:  docker compose up --build  →  http://localhost:8000
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SENTINEL_ENVIRONMENT: production
+      # Uncomment to use Postgres instead of SQLite (start the db service too):
+      # SENTINEL_DATABASE_URL: postgresql+psycopg://sentinel:sentinel@db:5432/sentinel
+    volumes:
+      - sentinel_storage:/app/backend/storage
+    # depends_on:
+    #   - db
+    restart: unless-stopped
+
+  # Optional Postgres for production-scale job metadata. Enable with:
+  #   docker compose --profile postgres up --build
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel
+      POSTGRES_DB: sentinel
+    volumes:
+      - sentinel_pgdata:/var/lib/postgresql/data
+
+volumes:
+  sentinel_storage:
+  sentinel_pgdata:
