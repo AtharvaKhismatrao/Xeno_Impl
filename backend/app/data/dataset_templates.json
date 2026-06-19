@@ -1,0 +1,262 @@
+{
+  "customers": {
+    "key": "customers",
+    "label": "Customers",
+    "description": "Customer master data (matches the Xeno sample dataset).",
+    "primary_key": "customer_id",
+    "fields": [
+      {
+        "name": "customer_id",
+        "label": "Customer ID",
+        "type": "integer",
+        "required": true,
+        "unique": true,
+        "rules": {"min": 1}
+      },
+      {
+        "name": "full_name",
+        "label": "Full Name",
+        "type": "string",
+        "required": true,
+        "rules": {"min_length": 2, "max_length": 100, "collapse_whitespace": true, "title_case": true}
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": false,
+        "rules": {"lowercase": true, "empty_placeholder": "NULL"}
+      },
+      {
+        "name": "phone_number",
+        "label": "Phone Number",
+        "type": "phone",
+        "required": true,
+        "rules": {"default_country": "IN"}
+      },
+      {
+        "name": "city",
+        "label": "City",
+        "type": "string",
+        "required": true,
+        "rules": {"title_case": true, "max_length": 60}
+      },
+      {
+        "name": "signup_date",
+        "label": "Signup Date",
+        "type": "date",
+        "required": true,
+        "rules": {
+          "formats": ["%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%m/%d/%Y", "%Y/%m/%d"],
+          "allow_future": false,
+          "min": "2000-01-01"
+        }
+      }
+    ]
+  },
+  "orders": {
+    "key": "orders",
+    "label": "Orders",
+    "description": "Order-level transaction records with per-row country, amount and payment mode.",
+    "primary_key": "order_id",
+    "fields": [
+      {
+        "name": "order_id",
+        "label": "Order ID",
+        "type": "string",
+        "required": true,
+        "unique": true,
+        "rules": {"uppercase": true, "regex": "^ORD[0-9]{4,}$", "regex_severity": "warning"}
+      },
+      {
+        "name": "customer_id",
+        "label": "Customer ID",
+        "type": "integer",
+        "required": true,
+        "rules": {"min": 1}
+      },
+      {
+        "name": "country",
+        "label": "Country (ISO-2)",
+        "type": "country_code",
+        "required": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "phone_number",
+        "label": "Phone Number",
+        "type": "phone",
+        "required": true,
+        "rules": {"country_field": "country", "default_country": "IN"}
+      },
+      {
+        "name": "order_date",
+        "label": "Order Date/Time",
+        "type": "datetime",
+        "required": true,
+        "rules": {
+          "formats": ["%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y %H:%M", "%Y-%m-%d", "%d/%m/%Y"],
+          "allow_future": false
+        }
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "decimal",
+        "required": true,
+        "rules": {"min": 0.01, "max": 10000000, "decimals": 2}
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "currency_code",
+        "required": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "payment_mode",
+        "label": "Payment Mode",
+        "type": "enum",
+        "required": true,
+        "rules": {"values": ["CARD", "UPI", "COD", "NETBANKING", "WALLET", "EMI"], "uppercase": true}
+      },
+      {
+        "name": "status",
+        "label": "Order Status",
+        "type": "enum",
+        "required": true,
+        "rules": {"values": ["CREATED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED", "REFUNDED"], "uppercase": true}
+      }
+    ]
+  },
+  "products": {
+    "key": "products",
+    "label": "Products",
+    "description": "Product-level catalogue data.",
+    "primary_key": "product_id",
+    "fields": [
+      {
+        "name": "product_id",
+        "label": "Product ID",
+        "type": "string",
+        "required": true,
+        "unique": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "product_name",
+        "label": "Product Name",
+        "type": "string",
+        "required": true,
+        "rules": {"min_length": 2, "max_length": 150, "collapse_whitespace": true}
+      },
+      {
+        "name": "sku",
+        "label": "SKU",
+        "type": "string",
+        "required": true,
+        "unique": true,
+        "rules": {"uppercase": true, "regex": "^[A-Z0-9\\-]{4,20}$", "regex_severity": "warning"}
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "required": false,
+        "rules": {"title_case": true}
+      },
+      {
+        "name": "price",
+        "label": "Price",
+        "type": "decimal",
+        "required": true,
+        "rules": {"min": 0, "max": 10000000, "decimals": 2}
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "currency_code",
+        "required": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity In Stock",
+        "type": "integer",
+        "required": true,
+        "rules": {"min": 0, "max": 1000000}
+      },
+      {
+        "name": "created_at",
+        "label": "Created At",
+        "type": "datetime",
+        "required": false,
+        "rules": {
+          "formats": ["%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%d/%m/%Y"],
+          "allow_future": false
+        }
+      }
+    ]
+  },
+  "payments": {
+    "key": "payments",
+    "label": "Payments",
+    "description": "Payment-mode information linked to orders.",
+    "primary_key": "payment_id",
+    "fields": [
+      {
+        "name": "payment_id",
+        "label": "Payment ID",
+        "type": "string",
+        "required": true,
+        "unique": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "order_id",
+        "label": "Order ID",
+        "type": "string",
+        "required": true,
+        "rules": {"uppercase": true, "regex": "^ORD[0-9]{4,}$", "regex_severity": "warning"}
+      },
+      {
+        "name": "payment_mode",
+        "label": "Payment Mode",
+        "type": "enum",
+        "required": true,
+        "rules": {"values": ["CARD", "UPI", "COD", "NETBANKING", "WALLET", "EMI"], "uppercase": true}
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "decimal",
+        "required": true,
+        "rules": {"min": 0.01, "max": 10000000, "decimals": 2}
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "currency_code",
+        "required": true,
+        "rules": {"uppercase": true}
+      },
+      {
+        "name": "status",
+        "label": "Payment Status",
+        "type": "enum",
+        "required": true,
+        "rules": {"values": ["SUCCESS", "FAILED", "PENDING", "REFUNDED"], "uppercase": true}
+      },
+      {
+        "name": "paid_at",
+        "label": "Paid At",
+        "type": "datetime",
+        "required": true,
+        "rules": {
+          "formats": ["%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y %H:%M", "%Y-%m-%d"],
+          "allow_future": false
+        }
+      }
+    ]
+  }
+}

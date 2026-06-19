@@ -1,0 +1,164 @@
+{
+  "IN": {
+    "name": "India",
+    "iso2": "IN",
+    "dialing_code": "+91",
+    "trunk_prefix": "0",
+    "national_lengths": [10],
+    "national_regex": "^[6-9]\\d{9}$",
+    "example": "9876543210"
+  },
+  "SG": {
+    "name": "Singapore",
+    "iso2": "SG",
+    "dialing_code": "+65",
+    "trunk_prefix": null,
+    "national_lengths": [8],
+    "national_regex": "^[3689]\\d{7}$",
+    "example": "91234567"
+  },
+  "US": {
+    "name": "United States",
+    "iso2": "US",
+    "dialing_code": "+1",
+    "trunk_prefix": "1",
+    "national_lengths": [10],
+    "national_regex": "^[2-9]\\d{2}[2-9]\\d{6}$",
+    "example": "4155552671"
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "iso2": "GB",
+    "dialing_code": "+44",
+    "trunk_prefix": "0",
+    "national_lengths": [10],
+    "national_regex": "^[1-9]\\d{9}$",
+    "example": "7400123456"
+  },
+  "AE": {
+    "name": "United Arab Emirates",
+    "iso2": "AE",
+    "dialing_code": "+971",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^[1-9]\\d{8}$",
+    "example": "501234567"
+  },
+  "AU": {
+    "name": "Australia",
+    "iso2": "AU",
+    "dialing_code": "+61",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^[2-9]\\d{8}$",
+    "example": "412345678"
+  },
+  "CA": {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialing_code": "+1",
+    "trunk_prefix": "1",
+    "national_lengths": [10],
+    "national_regex": "^[2-9]\\d{2}[2-9]\\d{6}$",
+    "example": "4165550123"
+  },
+  "DE": {
+    "name": "Germany",
+    "iso2": "DE",
+    "dialing_code": "+49",
+    "trunk_prefix": "0",
+    "national_lengths": [10, 11],
+    "national_regex": "^[1-9]\\d{9,10}$",
+    "example": "15123456789"
+  },
+  "FR": {
+    "name": "France",
+    "iso2": "FR",
+    "dialing_code": "+33",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^[1-9]\\d{8}$",
+    "example": "612345678"
+  },
+  "MY": {
+    "name": "Malaysia",
+    "iso2": "MY",
+    "dialing_code": "+60",
+    "trunk_prefix": "0",
+    "national_lengths": [9, 10],
+    "national_regex": "^[1-9]\\d{8,9}$",
+    "example": "123456789"
+  },
+  "ID": {
+    "name": "Indonesia",
+    "iso2": "ID",
+    "dialing_code": "+62",
+    "trunk_prefix": "0",
+    "national_lengths": [9, 10, 11, 12],
+    "national_regex": "^[1-9]\\d{8,11}$",
+    "example": "812345678"
+  },
+  "PH": {
+    "name": "Philippines",
+    "iso2": "PH",
+    "dialing_code": "+63",
+    "trunk_prefix": "0",
+    "national_lengths": [10],
+    "national_regex": "^9\\d{9}$",
+    "example": "9171234567"
+  },
+  "BD": {
+    "name": "Bangladesh",
+    "iso2": "BD",
+    "dialing_code": "+880",
+    "trunk_prefix": "0",
+    "national_lengths": [10],
+    "national_regex": "^1[3-9]\\d{8}$",
+    "example": "1712345678"
+  },
+  "LK": {
+    "name": "Sri Lanka",
+    "iso2": "LK",
+    "dialing_code": "+94",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^[1-9]\\d{8}$",
+    "example": "712345678"
+  },
+  "SA": {
+    "name": "Saudi Arabia",
+    "iso2": "SA",
+    "dialing_code": "+966",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^5\\d{8}$",
+    "example": "512345678"
+  },
+  "ZA": {
+    "name": "South Africa",
+    "iso2": "ZA",
+    "dialing_code": "+27",
+    "trunk_prefix": "0",
+    "national_lengths": [9],
+    "national_regex": "^[1-9]\\d{8}$",
+    "example": "711234567"
+  },
+  "NZ": {
+    "name": "New Zealand",
+    "iso2": "NZ",
+    "dialing_code": "+64",
+    "trunk_prefix": "0",
+    "national_lengths": [8, 9, 10],
+    "national_regex": "^[2-9]\\d{7,9}$",
+    "example": "211234567"
+  },
+  "JP": {
+    "name": "Japan",
+    "iso2": "JP",
+    "dialing_code": "+81",
+    "trunk_prefix": "0",
+    "national_lengths": [10],
+    "national_regex": "^[1-9]\\d{9}$",
+    "example": "9012345678"
+  }
+}
