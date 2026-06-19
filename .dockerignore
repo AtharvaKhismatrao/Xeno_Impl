@@ -8,5 +8,4 @@ backend/storage
 .claude
 docs
 sample_data/customers_large_*.csv
-_*.py
 _*.txt

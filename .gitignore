@@ -30,7 +30,6 @@ backend/storage/
 sample_data/customers_large_*.csv
 
 # Local scratch
-_*.py
 _*.txt
 *.log
 .DS_Store
